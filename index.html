@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dragon Boat Festival HESS 端午節英語互動教材</title>
+    <!-- 引入 Tailwind CSS -->
+    <script type="text/javascript" id="www-widgetapi-script" src="https://www.youtube.com/s/player/32ecd6ef/www-widgetapi.vflset/www-widgetapi.js" async=""></script><script src="https://www.youtube.com/iframe_api"></script><script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入圓潤可愛的英文字體 Fredoka 與中文字體 Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+    <!-- 引入 Font Awesome 圖示庫（僅供控制按鈕圖示使用） -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Fredoka', 'Noto Sans TC', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFFDF5',
+                        leaf: '#2E7D32',
+                        leafLight: '#E8F5E9',
+                        zongzi: '#4CAF50',
+                        sun: '#FFD54F',
+                        sunDark: '#F59E0B',
+                        river: '#E0F2FE',
+                        riverDark: '#0284C7',
+                        sachet: '#F43F5E',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 全域背景與基礎樣式 */
+        body {
+            background-color: #FFFDF5;
+            background-image: radial-gradient(#E8F5E9 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+            color: #1F2937;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        /* 可愛立體按鈕效果 */
+        .btn-bounce {
+            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, background-color 0.2s ease;
+        }
+        .btn-bounce:hover {
+            transform: translateY(-2px);
+        }
+        .btn-bounce:active {
+            transform: translateY(2px);
+        }
+
+        /* 單元卡片浮動動畫 */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .float-slow {
+            animation: gentleFloat 3.5s ease-in-out infinite;
+        }
+        .float-delay {
+            animation: gentleFloat 3.5s ease-in-out 1.2s infinite;
+        }
+
+        /* 歌詞切換高亮動畫 */
+        @keyframes highlightPulse {
+            0% { transform: scale(0.98); background-color: #FEF08A; }
+            50% { transform: scale(1.02); background-color: #FDE047; }
+            100% { transform: scale(1); background-color: #FEF9C3; }
+        }
+        .lyric-changed {
+            animation: highlightPulse 0.6s ease-out forwards;
+        }
+
+        /* 隱藏與顯示視圖的過渡 */
+        .view-section {
+            display: none;
+            animation: fadeIn 0.35s ease-out;
+        }
+        .view-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 單字卡選取特效 */
+        .vocab-card {
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .vocab-card.revealed {
+            border-color: #4CAF50;
+            background-color: #FFFFFF;
+            box-shadow: 0 12px 24px -6px rgba(76, 175, 80, 0.25);
+        }
+        .vocab-card:not(.revealed) {
+            background-color: #F0FDF4;
+        }
+        .vocab-card:not(.revealed):hover {
+            transform: scale(1.03);
+            border-color: #86EFAC;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Fredoka, Noto Sans TC, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.top-0{top:0px}.z-50{z-index:50}.z-\[100\]{z-index:100}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:0.5rem;margin-bottom:0.5rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-0\.5{margin-left:0.125rem}.ml-2{margin-left:0.5rem}.mr-1{margin-right:0.25rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mt-6{margin-top:1.5rem}.ml-1{margin-left:0.25rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-video{aspect-ratio:16 / 9}.h-14{height:3.5rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-full{height:100%}.h-0{height:0px}.min-h-\[160px\]{min-height:160px}.min-h-screen{min-height:100vh}.min-h-\[260px\]{min-height:260px}.w-14{width:3.5rem}.w-5{width:1.25rem}.w-full{width:100%}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-7xl{max-width:80rem}.max-w-sm{max-width:24rem}.flex-grow{flex-grow:1}.origin-left{transform-origin:left}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b-4{border-bottom-width:4px}.border-t-2{border-top-width:2px}.border-b-2{border-bottom-width:2px}.border-amber-100{--tw-border-opacity:1;border-color:rgb(254 243 199 / var(--tw-border-opacity, 1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-amber-600{--tw-border-opacity:1;border-color:rgb(217 119 6 / var(--tw-border-opacity, 1))}.border-amber-700{--tw-border-opacity:1;border-color:rgb(180 83 9 / var(--tw-border-opacity, 1))}.border-emerald-100{--tw-border-opacity:1;border-color:rgb(209 250 229 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183 / var(--tw-border-opacity, 1))}.border-emerald-700{--tw-border-opacity:1;border-color:rgb(4 120 87 / var(--tw-border-opacity, 1))}.border-emerald-800{--tw-border-opacity:1;border-color:rgb(6 95 70 / var(--tw-border-opacity, 1))}.border-gray-300{--tw-border-opacity:1;border-color:rgb(209 213 219 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-sky-100{--tw-border-opacity:1;border-color:rgb(224 242 254 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-sky-700{--tw-border-opacity:1;border-color:rgb(3 105 161 / var(--tw-border-opacity, 1))}.border-sky-800{--tw-border-opacity:1;border-color:rgb(7 89 133 / var(--tw-border-opacity, 1))}.border-yellow-200{--tw-border-opacity:1;border-color:rgb(254 240 138 / var(--tw-border-opacity, 1))}.border-green-200{--tw-border-opacity:1;border-color:rgb(187 247 208 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-black\/40{background-color:rgb(0 0 0 / 0.4)}.bg-cream{--tw-bg-opacity:1;background-color:rgb(255 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233 / var(--tw-bg-opacity, 1))}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-green-50{--tw-bg-opacity:1;background-color:rgb(240 253 244 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-white\/70{background-color:rgb(255 255 255 / 0.7)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.from-sky-100{--tw-gradient-from:#e0f2fe var(--tw-gradient-from-position);--tw-gradient-to:rgb(224 242 254 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-emerald-50{--tw-gradient-to:rgb(236 253 245 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #ecfdf5 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-amber-50{--tw-gradient-to:#fffbeb var(--tw-gradient-to-position)}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-6xl{font-size:3.75rem;line-height:1}.font-bold{font-weight:700}.font-medium{font-weight:500}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-700\/80{color:rgb(4 120 87 / 0.8)}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.text-leaf{--tw-text-opacity:1;color:rgb(46 125 50 / var(--tw-text-opacity, 1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.text-sky-700\/80{color:rgb(3 105 161 / 0.8)}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-emerald-700\/70{color:rgb(4 120 87 / 0.7)}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:border-amber-400:hover{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.hover\:border-emerald-400:hover{--tw-border-opacity:1;border-color:rgb(52 211 153 / var(--tw-border-opacity, 1))}.hover\:border-sky-400:hover{--tw-border-opacity:1;border-color:rgb(56 189 248 / var(--tw-border-opacity, 1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-500:hover{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-600:hover{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-200:hover{--tw-bg-opacity:1;background-color:rgb(167 243 208 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-600:hover{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-200:hover{--tw-bg-opacity:1;background-color:rgb(229 231 235 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-50:hover{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-200:hover{--tw-bg-opacity:1;background-color:rgb(186 230 253 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-600:hover{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-700:hover{--tw-bg-opacity:1;background-color:rgb(3 105 161 / var(--tw-bg-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.group:hover .group-hover\:translate-x-1{--tw-translate-x:0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:flex{display:flex}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:gap-2{gap:0.5rem}.sm\:gap-5{gap:1.25rem}.sm\:gap-8{gap:2rem}.sm\:space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.sm\:p-10{padding:2.5rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-8{padding-top:2rem;padding-bottom:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-6xl{font-size:3.75rem;line-height:1}.sm\:text-7xl{font-size:4.5rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:inline{display:inline}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-4{grid-column:span 4 / span 4}.lg\:col-span-8{grid-column:span 8 / span 8}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}}</style><style id="tag-inspector-styles">
+                    .inspector-hover-outline { outline: 1px dotted #dc3545 !important; box-shadow: inset 0 0 0 1px #dc3545; }
+                    #tag-inspector-tooltip { position: fixed; display: none; background-color: #dc3545; color: white; padding: 2px 6px; font-size: 12px; border-radius: 4px; pointer-events: none; z-index: 9999; font-family: monospace; }
+                </style></head>
+<body class="min-h-screen flex flex-col justify-between" contenteditable="true">
+
+    <!-- 頂部導覽與學習進度列 -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b-4 border-emerald-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- 左側 Logo 與首頁按鈕 -->
+            <button onclick="navigateTo('home')" class="btn-bounce flex items-center gap-3 text-left group focus:outline-none">
+                <span class="text-3xl sm:text-4xl">🐉</span>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold text-leaf tracking-wide leading-tight group-hover:text-emerald-600 transition-colors">
+                        Dragon Boat Festival
+                    </h1>
+                    <p class="text-xs sm:text-sm font-medium text-emerald-700/80">HESS 端午節英語互動教材</p>
+                </div>
+            </button>
+
+            <!-- 中央學習進度指示器 -->
+            <nav aria-label="學習進度" class="flex items-center gap-1.5 sm:gap-2 bg-emerald-50 px-3 py-1.5 rounded-full border-2 border-emerald-100">
+                <button onclick="navigateTo('unit1')" id="nav-step-1" class="step-pill px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 text-emerald-800 hover:bg-emerald-200">
+                    <span class="w-5 h-5 rounded-full bg-white text-leaf flex items-center justify-center text-xs shadow-sm">1</span>
+                    <span class="hidden md:inline">Vocabulary</span>
+                </button>
+                <span class="text-emerald-300 font-bold">›</span>
+                <button onclick="navigateTo('unit2')" id="nav-step-2" class="step-pill px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 text-emerald-800 hover:bg-emerald-200">
+                    <span class="w-5 h-5 rounded-full bg-white text-leaf flex items-center justify-center text-xs shadow-sm">2</span>
+                    <span class="hidden md:inline">Story</span>
+                </button>
+                <span class="text-emerald-300 font-bold">›</span>
+                <button onclick="navigateTo('unit3')" id="nav-step-3" class="step-pill px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-emerald-600 text-white shadow-sm">
+                    <span class="w-5 h-5 rounded-full bg-white text-leaf flex items-center justify-center text-xs shadow-sm">3</span>
+                    <span class="hidden md:inline">Song</span>
+                </button>
+            </nav>
+
+            <!-- 右側重新開始按鈕 -->
+            <button onclick="confirmRestart()" class="btn-bounce px-3.5 py-2 bg-amber-100 hover:bg-amber-200 text-amber-800 border-2 border-amber-300 rounded-xl font-bold text-sm flex items-center gap-2 shadow-sm">
+                <i class="fa-solid fa-rotate-right"></i>
+                <span class="hidden sm:inline">重新開始</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ================= 首頁：Home ================= -->
+        <section id="view-home" class="view-section">
+            <!-- 可愛端午節主視覺插畫橫幅 -->
+            <div class="bg-gradient-to-br from-sky-100 via-emerald-50 to-amber-50 rounded-3xl border-4 border-emerald-200 shadow-lg p-6 sm:p-10 mb-8 text-center relative overflow-hidden">
+                <!-- 裝飾性飄浮元素（純 Emoji 插畫，無 SVG） -->
+                <div class="flex justify-center items-center gap-4 sm:gap-8 mb-4">
+                    <div class="bg-white/90 rounded-2xl p-3 sm:p-4 shadow-md border-2 border-amber-200 float-slow flex flex-col items-center">
+                        <span class="text-4xl sm:text-5xl">🥟</span>
+                        <span class="text-xs font-bold text-emerald-800 mt-1">粽子</span>
+                    </div>
+                    <div class="bg-white/90 rounded-2xl p-4 sm:p-5 shadow-md border-2 border-emerald-300 float-delay flex flex-col items-center">
+                        <span class="text-5xl sm:text-7xl">🐉🚣</span>
+                        <span class="text-xs font-bold text-sky-800 mt-1">划龍舟</span>
+                    </div>
+                    <div class="bg-white/90 rounded-2xl p-3 sm:p-4 shadow-md border-2 border-rose-200 float-slow flex flex-col items-center">
+                        <span class="text-4xl sm:text-5xl">🧧</span>
+                        <span class="text-xs font-bold text-rose-700 mt-1">香包</span>
+                    </div>
+                    <div class="hidden sm:flex bg-white/90 rounded-2xl p-3 sm:p-4 shadow-md border-2 border-yellow-200 float-delay flex-col items-center">
+                        <span class="text-4xl sm:text-5xl">🥚</span>
+                        <span class="text-xs font-bold text-amber-700 mt-1">立蛋</span>
+                    </div>
+                </div>
+
+                <h2 class="text-4xl sm:text-6xl font-bold text-leaf tracking-tight mb-2">
+                    Dragon Boat Festival
+                </h2>
+                <p class="text-lg sm:text-2xl font-bold text-emerald-800 mb-3">
+                    HESS 端午節英語互動教材
+                </p>
+                <p class="inline-block bg-white/80 text-emerald-700 px-5 py-1.5 rounded-full text-sm sm:text-base font-medium border border-emerald-200">
+                    全班一起讀、一起唱！
+                </p>
+            </div>
+
+            <!-- 三個教學單元入口 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 單元一入口 -->
+                <button onclick="navigateTo('unit1')" class="btn-bounce bg-white rounded-3xl border-4 border-emerald-200 hover:border-emerald-400 p-6 text-left shadow-md flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-emerald-100 text-emerald-800 font-bold px-3 py-1 rounded-full text-sm">Unit 1</span>
+                            <span id="badge-unit1" class="text-xs font-bold px-2.5 py-1 rounded-full bg-gray-100 text-gray-500">未開始</span>
+                        </div>
+                        <div class="text-5xl mb-3 group-hover:scale-110 transition-transform origin-left">📚</div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-1">Vocabulary</h3>
+                        <p class="text-base font-medium text-emerald-700">端午節單字</p>
+                    </div>
+                    <div class="mt-6 flex items-center text-emerald-600 font-bold text-sm">
+                        開始學習 <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </button>
+
+                <!-- 單元二入口 -->
+                <button onclick="navigateTo('unit2')" class="btn-bounce bg-white rounded-3xl border-4 border-sky-200 hover:border-sky-400 p-6 text-left shadow-md flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-sky-100 text-sky-800 font-bold px-3 py-1 rounded-full text-sm">Unit 2</span>
+                            <span id="badge-unit2" class="text-xs font-bold px-2.5 py-1 rounded-full bg-gray-100 text-gray-500">未開始</span>
+                        </div>
+                        <div class="text-5xl mb-3 group-hover:scale-110 transition-transform origin-left">🎬</div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-1">The Story of Qu Yuan</h3>
+                        <p class="text-base font-medium text-sky-700">屈原的故事</p>
+                    </div>
+                    <div class="mt-6 flex items-center text-sky-600 font-bold text-sm">
+                        觀看故事 <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </button>
+
+                <!-- 單元三入口 -->
+                <button onclick="navigateTo('unit3')" class="btn-bounce bg-white rounded-3xl border-4 border-amber-200 hover:border-amber-400 p-6 text-left shadow-md flex flex-col justify-between group">
+                    <div class="">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-amber-100 text-amber-800 font-bold px-3 py-1 rounded-full text-sm">Unit 3</span>
+                            <span id="badge-unit3" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">已完成瀏覽</span>
+                        </div>
+                        <div class="text-5xl mb-3 group-hover:scale-110 transition-transform origin-left">🎵</div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-1">Festival Song</h3>
+                        <p class="text-base font-medium text-amber-700">端午節英語歌謠</p>
+                    </div>
+                    <div class="mt-6 flex items-center text-amber-600 font-bold text-sm">
+                        一起唱歌 <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= 單元一：Dragon Boat Festival Vocabulary ================= -->
+        <section id="view-unit1" class="view-section">
+            <div class="text-center mb-6">
+                <span class="inline-block bg-emerald-100 text-emerald-800 font-bold px-4 py-1 rounded-full text-sm mb-2">Unit 1｜端午節單字</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-leaf">Dragon Boat Festival Vocabulary</h2>
+                <p class="text-gray-600 mt-2 text-base sm:text-lg font-medium">點擊卡片查看英文與中文，點擊按鈕播放發音！</p>
+            </div>
+
+            <!-- 五張大型互動單字卡容器 -->
+            <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5 mb-8"><div class="vocab-card cursor-pointer rounded-3xl border-4 border-rose-200 bg-rose-50 p-5 flex flex-col items-center justify-between text-center min-h-[260px] shadow-sm">
+                    <div class="text-6xl sm:text-7xl my-2 transition-transform duration-300 ">
+                        🧧
+                    </div>
+                    <div class="w-full my-2 opacity-0 pointer-events-none h-0 overflow-hidden transition-opacity duration-300">
+                        <p class="text-lg sm:text-xl font-bold text-leaf leading-snug mb-1">wear a sachet</p>
+                        <p class="text-base font-bold text-gray-600">戴香包</p>
+                    </div>
+                    <p class="text-sm font-bold text-emerald-700/70 bg-white/70 px-3 py-1 rounded-full mt-2">點擊查看單字</p>
+                    <button type="button" onclick="event.stopPropagation(); speakText('wear a sachet')" class="btn-bounce mt-3 w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm border-b-2 border-emerald-700" aria-label="播放 wear a sachet 發音">
+                        <i class="fa-solid fa-volume-high"></i> 聽發音
+                    </button>
+                </div><div class="vocab-card cursor-pointer rounded-3xl border-4 border-amber-200 bg-amber-50 p-5 flex flex-col items-center justify-between text-center min-h-[260px] shadow-sm">
+                    <div class="text-6xl sm:text-7xl my-2 transition-transform duration-300 ">
+                        🥚
+                    </div>
+                    <div class="w-full my-2 opacity-0 pointer-events-none h-0 overflow-hidden transition-opacity duration-300">
+                        <p class="text-lg sm:text-xl font-bold text-leaf leading-snug mb-1">stand an egg</p>
+                        <p class="text-base font-bold text-gray-600">立蛋</p>
+                    </div>
+                    <p class="text-sm font-bold text-emerald-700/70 bg-white/70 px-3 py-1 rounded-full mt-2">點擊查看單字</p>
+                    <button type="button" onclick="event.stopPropagation(); speakText('stand an egg')" class="btn-bounce mt-3 w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm border-b-2 border-emerald-700" aria-label="播放 stand an egg 發音">
+                        <i class="fa-solid fa-volume-high"></i> 聽發音
+                    </button>
+                </div><div class="vocab-card cursor-pointer rounded-3xl border-4 border-emerald-200 bg-emerald-50 p-5 flex flex-col items-center justify-between text-center min-h-[260px] shadow-sm">
+                    <div class="text-6xl sm:text-7xl my-2 transition-transform duration-300 ">
+                        🥟
+                    </div>
+                    <div class="w-full my-2 opacity-0 pointer-events-none h-0 overflow-hidden transition-opacity duration-300">
+                        <p class="text-lg sm:text-xl font-bold text-leaf leading-snug mb-1">eat a rice dumpling</p>
+                        <p class="text-base font-bold text-gray-600">吃粽子</p>
+                    </div>
+                    <p class="text-sm font-bold text-emerald-700/70 bg-white/70 px-3 py-1 rounded-full mt-2">點擊查看單字</p>
+                    <button type="button" onclick="event.stopPropagation(); speakText('eat a rice dumpling')" class="btn-bounce mt-3 w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm border-b-2 border-emerald-700" aria-label="播放 eat a rice dumpling 發音">
+                        <i class="fa-solid fa-volume-high"></i> 聽發音
+                    </button>
+                </div><div class="vocab-card cursor-pointer rounded-3xl border-4 border-green-200 bg-green-50 p-5 flex flex-col items-center justify-between text-center min-h-[260px] shadow-sm">
+                    <div class="text-6xl sm:text-7xl my-2 transition-transform duration-300 ">
+                        🌿
+                    </div>
+                    <div class="w-full my-2 opacity-0 pointer-events-none h-0 overflow-hidden transition-opacity duration-300">
+                        <p class="text-lg sm:text-xl font-bold text-leaf leading-snug mb-1">hang mugwort and calamus leaves</p>
+                        <p class="text-base font-bold text-gray-600">掛艾草與菖蒲</p>
+                    </div>
+                    <p class="text-sm font-bold text-emerald-700/70 bg-white/70 px-3 py-1 rounded-full mt-2">點擊查看單字</p>
+                    <button type="button" onclick="event.stopPropagation(); speakText('hang mugwort and calamus leaves')" class="btn-bounce mt-3 w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm border-b-2 border-emerald-700" aria-label="播放 hang mugwort and calamus leaves 發音">
+                        <i class="fa-solid fa-volume-high"></i> 聽發音
+                    </button>
+                </div><div class="vocab-card cursor-pointer rounded-3xl border-4 border-sky-200 bg-sky-50 p-5 flex flex-col items-center justify-between text-center min-h-[260px] shadow-sm">
+                    <div class="text-6xl sm:text-7xl my-2 transition-transform duration-300 ">
+                        🐉🚣
+                    </div>
+                    <div class="w-full my-2 opacity-0 pointer-events-none h-0 overflow-hidden transition-opacity duration-300">
+                        <p class="text-lg sm:text-xl font-bold text-leaf leading-snug mb-1">row a dragon boat</p>
+                        <p class="text-base font-bold text-gray-600">划龍舟</p>
+                    </div>
+                    <p class="text-sm font-bold text-emerald-700/70 bg-white/70 px-3 py-1 rounded-full mt-2">點擊查看單字</p>
+                    <button type="button" onclick="event.stopPropagation(); speakText('row a dragon boat')" class="btn-bounce mt-3 w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm border-b-2 border-emerald-700" aria-label="播放 row a dragon boat 發音">
+                        <i class="fa-solid fa-volume-high"></i> 聽發音
+                    </button>
+                </div></div>
+
+            <!-- 底部導覽列 -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t-2 border-emerald-100">
+                <button onclick="navigateTo('home')" class="btn-bounce px-6 py-3 bg-white hover:bg-gray-50 text-gray-700 border-2 border-gray-300 rounded-2xl font-bold text-base flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-arrow-left"></i> 返回首頁
+                </button>
+                <div class="text-sm font-bold text-emerald-700 bg-emerald-50 px-4 py-2 rounded-full">
+                    已探索單字：<span id="vocab-count">0</span> / 5
+                </div>
+                <button onclick="navigateTo('unit2')" class="btn-bounce px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white border-b-4 border-emerald-800 rounded-2xl font-bold text-base flex items-center gap-2 shadow-md">
+                    下一單元：故事 <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= 單元二：The Story of Qu Yuan ================= -->
+        <section id="view-unit2" class="view-section">
+            <div class="text-center mb-6">
+                <span class="inline-block bg-sky-100 text-sky-800 font-bold px-4 py-1 rounded-full text-sm mb-2">Unit 2｜屈原的故事</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-sky-800">The Story of Qu Yuan</h2>
+                <p class="text-sky-700 mt-1 text-base sm:text-lg font-bold">一起看看屈原的故事吧！（傳說中）</p>
+            </div>
+
+            <!-- 故事影片區 -->
+            <div class="max-w-4xl mx-auto bg-white rounded-3xl border-4 border-sky-200 shadow-lg p-3 sm:p-5 mb-8">
+                <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-900 shadow-inner">
+                    <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/wzk249_RkBQ?rel=0&amp;modestbranding=1" title="The Story of Qu Yuan" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="">
+                    </iframe>
+                </div>
+                <div class="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-xs sm:text-sm text-sky-700/80 font-medium">
+                    <a href="https://youtu.be/wzk249_RkBQ" target="_blank" rel="noopener noreferrer" class="btn-bounce inline-flex items-center gap-1.5 bg-sky-100 hover:bg-sky-200 text-sky-800 px-3 py-1 rounded-full font-bold transition-colors">
+                        <i class="fa-brands fa-youtube text-rose-500"></i> 若無法播放，點此開啟影片
+                    </a>
+                </div>
+            </div>
+
+            <!-- 故事理解小挑戰：Let's Check! (純口語引導，無點擊選項) -->
+            <div class="max-w-4xl mx-auto bg-amber-50 rounded-3xl border-4 border-amber-200 shadow-md p-6 sm:p-8 mb-8">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                    <div class="flex items-center gap-3">
+                        <span class="text-3xl">🗣️</span>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-amber-800">Let's Check!</h3>
+                    </div>
+                    <span id="quiz-progress" class="bg-white text-amber-800 font-bold px-4 py-1.5 rounded-full border-2 border-amber-300 text-sm sm:text-base shadow-sm">Question 1 / 3</span>
+                </div>
+
+                <!-- 題目顯示區 -->
+                <div id="quiz-box" class="bg-white rounded-2xl border-2 border-amber-200 p-6 sm:p-10 text-center min-h-[160px] flex flex-col items-center justify-center shadow-inner mb-6">
+                    <p id="quiz-question" class="text-2xl sm:text-4xl font-bold text-gray-800 leading-snug">Q1. Who was Qu Yuan?<br>誰是屈原？</p>
+                    <p id="quiz-sub" class="text-sm sm:text-base text-amber-700 font-medium mt-3">請同學踴躍舉手回答問題喔！</p>
+                </div>
+
+                <!-- 下一題 / 重新觀看題目 控制按鈕 -->
+                <div class="flex justify-center gap-4">
+                    <button id="btn-prev-q" onclick="changeQuestion(-1)" class="btn-bounce px-5 py-3 bg-white hover:bg-amber-100 text-amber-800 border-2 border-amber-300 rounded-2xl font-bold text-base hidden">
+                        <i class="fa-solid fa-chevron-left mr-1"></i> 上一題
+                    </button>
+                    <button id="btn-next-q" onclick="changeQuestion(1)" class="btn-bounce px-8 py-3 bg-amber-500 hover:bg-amber-600 text-white border-b-4 border-amber-700 rounded-2xl font-bold text-lg shadow-md flex items-center gap-2">下一題 <i class="fa-solid fa-chevron-right ml-1"></i></button>
+                    <button id="btn-restart-q" onclick="resetQuiz()" class="btn-bounce px-8 py-3 bg-emerald-500 hover:bg-emerald-600 text-white border-b-4 border-emerald-700 rounded-2xl font-bold text-lg shadow-md hidden items-center gap-2">
+                        <i class="fa-solid fa-rotate-left"></i> 再練習一次
+                    </button>
+                </div>
+            </div>
+
+            <!-- 底部導覽列 -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t-2 border-sky-100">
+                <button onclick="navigateTo('unit1')" class="btn-bounce px-6 py-3 bg-white hover:bg-gray-50 text-gray-700 border-2 border-gray-300 rounded-2xl font-bold text-base flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-arrow-left"></i> 上一單元：單字
+                </button>
+                <button onclick="navigateTo('unit3')" class="btn-bounce px-6 py-3 bg-sky-600 hover:bg-sky-700 text-white border-b-4 border-sky-800 rounded-2xl font-bold text-base flex items-center gap-2 shadow-md">
+                    下一單元：歌謠 <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= 單元三：Dragon Boat Festival Song ================= -->
+        <section id="view-unit3" class="view-section active">
+            <div class="text-center mb-6">
+                <span class="inline-block bg-amber-100 text-amber-800 font-bold px-4 py-1 rounded-full text-sm mb-2">Unit 3｜端午節英語歌謠</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-leaf">Dragon Boat Festival Song</h2>
+                <p class="text-gray-600 mt-1 text-base sm:text-lg font-medium">點擊右側按鈕可以替換歌詞，並同步切換音樂段落！</p>
+            </div>
+
+            <!-- 歌詞與替換操作主區塊 -->
+            <div class="max-w-5xl mx-auto bg-white rounded-3xl border-4 border-amber-200 shadow-lg p-6 sm:p-8 mb-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <!-- 左側：六行大字歌詞顯示區 -->
+                    <div class="lg:col-span-8 bg-cream rounded-2xl border-2 border-emerald-100 p-5 sm:p-8 text-center space-y-2.5 sm:space-y-3 shadow-inner">
+                        <p class="text-2xl sm:text-4xl font-bold text-gray-800">Dragon-boat Festival.</p>
+                        <p class="text-2xl sm:text-4xl font-bold text-gray-800">Dragon-boat Festival.</p>
+
+                        <!-- 可替換的兩句歌詞（固定同時替換） -->
+                        <div id="replaceable-lyrics-box" class="bg-amber-100 border-2 border-amber-300 rounded-2xl py-3 px-4 my-2 space-y-1.5 transition-all">
+                            <p id="lyric-line-3" class="text-2xl sm:text-4xl font-bold text-emerald-800">Let's stand some eggs.</p>
+                            <p id="lyric-line-4" class="text-2xl sm:text-4xl font-bold text-emerald-800">Let's eat rice dumplings.</p>
+                        </div>
+
+                        <p class="text-2xl sm:text-4xl font-bold text-gray-800">It's fun. It's fun.</p>
+                        <p class="text-2xl sm:text-4xl font-bold text-gray-800">It's fun. It's fun.</p></div><div class="lg:col-span-4 flex flex-col items-center justify-center gap-4">
+
+                        <!-- 替換按鈕：一次切換兩句 -->
+                        <button id="btn-toggle-lyrics" onclick="toggleLyrics()" class="btn-bounce w-full bg-emerald-500 hover:bg-emerald-600 text-white border-b-4 border-emerald-700 rounded-2xl p-4 sm:p-5 text-center shadow-md flex flex-col items-center gap-2">
+                            <span class="text-sm bg-white/20 px-3 py-0.5 rounded-full font-bold">
+                                <i class="fa-solid fa-repeat mr-1"></i> 點擊替換兩句歌詞
+                            </span>
+                            <span id="toggle-btn-text" class="text-lg sm:text-xl font-bold leading-snug">
+                                Let's wear a sachet.<br>Let's row a dragon boat.
+                            </span>
+                        </button>
+
+                        <!-- 純 Icon 音樂播放控制列 -->
+                        <div class="w-full bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 flex items-center justify-center gap-4 shadow-sm">
+                            <button onclick="playSong()" title="Play Music" aria-label="Play Music" class="btn-bounce w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white text-2xl shadow-md flex items-center justify-center border-b-4 border-emerald-700">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </button>
+                            <button onclick="pauseSong()" title="Pause" aria-label="Pause" class="btn-bounce w-14 h-14 rounded-full bg-amber-400 hover:bg-amber-500 text-white text-2xl shadow-md flex items-center justify-center border-b-4 border-amber-600">
+                                <i class="fa-solid fa-pause"></i>
+                            </button>
+                            <button onclick="replaySong()" title="Replay" aria-label="Replay" class="btn-bounce w-14 h-14 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-2xl shadow-md flex items-center justify-center border-b-4 border-sky-700">
+                                <i class="fa-solid fa-rotate-left"></i>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- YouTube 音樂播放器區域（真實嵌入 API） -->
+            <div class="max-w-3xl mx-auto bg-white rounded-3xl border-4 border-emerald-200 shadow-md p-3 sm:p-4 mb-8">
+                <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-900">
+                    <iframe id="yt-song-player" frameborder="0" allowfullscreen="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" title="節慶歌謠｜兒童歌曲｜Dragon-boat Festival｜端午節" width="640" height="360" src="https://www.youtube.com/embed/r2bfd2qUers?rel=0&amp;modestbranding=1&amp;controls=1&amp;playsinline=1&amp;widget_referrer=https%3A%2F%2Ffiledn.com%2FlaMtL9jmKf7JrDEQG0A6OPy%2Fhtml%2Fhtml%25E6%258F%2592%25E5%2585%25A5%25E5%259C%2596%25E7%2589%2587%25E5%25B7%25A5%25E5%2585%25B7%2Fhtml%25E6%258F%2592%25E5%2585%25A5%25E5%259C%2596%25E7%2589%2587%25E5%25B7%25A5%25E5%2585%25B7.html&amp;enablejsapi=1&amp;origin=https%3A%2F%2Ffiledn.com&amp;widgetid=1&amp;forigin=https%3A%2F%2Ffiledn.com%2FlaMtL9jmKf7JrDEQG0A6OPy%2Fhtml%2Fhtml%25E6%258F%2592%25E5%2585%25A5%25E5%259C%2596%25E7%2589%2587%25E5%25B7%25A5%25E5%2585%25B7%2Fhtml%25E6%258F%2592%25E5%2585%25A5%25E5%259C%2596%25E7%2589%2587%25E5%25B7%25A5%25E5%2585%25B7.html&amp;aoriginsup=1&amp;aorigins=https%3A%2F%2Ffiledn.com&amp;gporigin=https%3A%2F%2Ffiledn.com%2FlaMtL9jmKf7JrDEQG0A6OPy%2Fhtml%2Fhtml%25E6%258F%2592%25E5%2585%25A5%25E5%259C%2596%25E7%2589%2587%25E5%25B7%25A5%25E5%2585%25B7%2Fhtml%25E6%258F%2592%25E5%2585%25A5%25E5%259C%2596%25E7%2589%2587%25E5%25B7%25A5%25E5%2585%25B7.html&amp;vf=1" class=""></iframe>
+                </div>
+            </div>
+
+            <!-- 底部導覽列 -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t-2 border-amber-100">
+                <button onclick="navigateTo('unit2')" class="btn-bounce px-6 py-3 bg-white hover:bg-gray-50 text-gray-700 border-2 border-gray-300 rounded-2xl font-bold text-base flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-arrow-left"></i> 上一單元：故事
+                </button>
+                <button onclick="navigateTo('home')" class="btn-bounce px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white border-b-4 border-emerald-800 rounded-2xl font-bold text-base flex items-center gap-2 shadow-md">
+                    <i class="fa-solid fa-house"></i> 回到首頁
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="bg-white border-t-2 border-emerald-100 py-4 text-center text-sm text-gray-500 font-medium">
+        HESS 端午節英語互動教材｜適合全班大屏幕共同參與
+    </footer>
+
+    <!-- 自訂提示訊息框（取代 alert / confirm） -->
+    <div id="custom-modal" class="fixed inset-0 z-[100] bg-black/40 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border-4 border-emerald-200 shadow-2xl max-w-sm w-full p-6 text-center">
+            <div class="text-5xl mb-3">🔄</div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2">重新開始教材？</h3>
+            <p class="text-gray-600 text-sm mb-6">將會清除目前的單字探索與問答進度，並回到首頁。</p>
+            <div class="flex gap-3 justify-center">
+                <button onclick="closeModal()" class="btn-bounce px-5 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-xl">取消</button>
+                <button onclick="doRestart()" class="btn-bounce px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md">確定重新開始</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript 核心互動邏輯 -->
+    <script>
+        /* ==================== 1. 狀態與資料定義 ==================== */
+        const state = {
+            currentView: 'home',
+            visitedUnits: { unit1: false, unit2: false, unit3: false },
+            revealedVocab: new Set(),
+            quizIndex: 0,
+            isAlternateLyrics: false, // false = 狀態A (原始 0:00-0:23), true = 狀態B (替換 0:23起)
+        };
+
+        // 單元一：五個端午節單字資料（無 SVG，使用大型表情插畫）
+        const vocabData = [
+            { id: 1, en: 'wear a sachet', zh: '戴香包', emoji: '🧧', bg: 'bg-rose-50', border: 'border-rose-200' },
+            { id: 2, en: 'stand an egg', zh: '立蛋', emoji: '🥚', bg: 'bg-amber-50', border: 'border-amber-200' },
+            { id: 3, en: 'eat a rice dumpling', zh: '吃粽子', emoji: '🥟', bg: 'bg-emerald-50', border: 'border-emerald-200' },
+            { id: 4, en: 'hang mugwort and calamus leaves', zh: '掛艾草與菖蒲', emoji: '🌿', bg: 'bg-green-50', border: 'border-green-200' },
+            { id: 5, en: 'row a dragon boat', zh: '划龍舟', emoji: '🐉🚣', bg: 'bg-sky-50', border: 'border-sky-200' },
+        ];
+
+        // 單元二：三道口語理解問題
+        const quizQuestions = [
+            'Q1. Who was Qu Yuan?<br>誰是屈原？',
+            'Q2. What happened to Qu Yuan?<br>屈原發生了甚麼事？',
+            'Q3. Why do people eat rice dumplings on Dragon Boat Festival?<br>為什麼我們要在端午節的時候吃粽子呢？',
+        ];
+
+        /* ==================== 2. 頁面切換與進度更新 ==================== */
+        function navigateTo(viewId) {
+            // 若離開單元三，自動暫停音樂
+            if (state.currentView === 'unit3' && viewId !== 'unit3') {
+                pauseSong();
+            }
+
+            state.currentView = viewId;
+
+            // 隱藏所有區塊，顯示目標區塊
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            const target = document.getElementById(`view-${viewId}`);
+            if (target) target.classList.add('active');
+
+            // 紀錄已造訪單元
+            if (viewId === 'unit1' || viewId === 'unit2' || viewId === 'unit3') {
+                state.visitedUnits[viewId] = true;
+            }
+
+            updateProgressUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateProgressUI() {
+            // 更新頂部進度膠囊
+            ['unit1', 'unit2', 'unit3'].forEach((unit, idx) => {
+                const pill = document.getElementById(`nav-step-${idx + 1}`);
+                const badge = document.getElementById(`badge-${unit}`);
+                const isActive = state.currentView === unit;
+                const isVisited = state.visitedUnits[unit];
+
+                if (pill) {
+                    if (isActive) {
+                        pill.className = 'step-pill px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-emerald-600 text-white shadow-sm';
+                    } else if (isVisited) {
+                        pill.className = 'step-pill px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-emerald-200 text-emerald-900 hover:bg-emerald-300';
+                    } else {
+                        pill.className = 'step-pill px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 text-emerald-800 hover:bg-emerald-200';
+                    }
+                }
+
+                if (badge) {
+                    if (isVisited) {
+                        badge.textContent = '已完成瀏覽';
+                        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700';
+                    } else {
+                        badge.textContent = '未開始';
+                        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-gray-100 text-gray-500';
+                    }
+                }
+            });
+        }
+
+        /* ==================== 3. 單元一：單字卡與語音發音 ==================== */
+        function renderVocabCards() {
+            const container = document.getElementById('vocab-grid');
+            container.innerHTML = '';
+
+            vocabData.forEach(item => {
+                const isRevealed = state.revealedVocab.has(item.id);
+                const card = document.createElement('div');
+                card.className = `vocab-card cursor-pointer rounded-3xl border-4 ${item.border} ${isRevealed ? 'revealed' : item.bg} p-5 flex flex-col items-center justify-between text-center min-h-[260px] shadow-sm`;
+                card.onclick = () => revealVocab(item.id);
+
+                card.innerHTML = `
+                    <div class="text-6xl sm:text-7xl my-2 transition-transform duration-300 ${isRevealed ? 'scale-105' : ''}">
+                        ${item.emoji}
+                    </div>
+                    <div class="w-full my-2 ${isRevealed ? 'opacity-100' : 'opacity-0 pointer-events-none h-0 overflow-hidden'} transition-opacity duration-300">
+                        <p class="text-lg sm:text-xl font-bold text-leaf leading-snug mb-1">${item.en}</p>
+                        <p class="text-base font-bold text-gray-600">${item.zh}</p>
+                    </div>
+                    ${!isRevealed ? `<p class="text-sm font-bold text-emerald-700/70 bg-white/70 px-3 py-1 rounded-full mt-2">點擊查看單字</p>` : ''}
+                    <button
+                        type="button"
+                        onclick="event.stopPropagation(); speakText('${item.en}')"
+                        class="btn-bounce mt-3 w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm border-b-2 border-emerald-700"
+                        aria-label="播放 ${item.en} 發音">
+                        <i class="fa-solid fa-volume-high"></i> 聽發音
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+
+            document.getElementById('vocab-count').textContent = state.revealedVocab.size;
+        }
+
+        function revealVocab(id) {
+            state.revealedVocab.add(id);
+            renderVocabCards();
+            // 自動朗讀一次英文單字增加課堂回饋
+            const item = vocabData.find(v => v.id === id);
+            if (item) speakText(item.en);
+        }
+
+        function speakText(text) {
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = 'en-US';
+                    utterance.rate = 0.85; // 稍慢語速適合國小學生
+                    window.speechSynthesis.speak(utterance);
+                }
+            } catch (err) {
+                console.warn('Speech synthesis error:', err);
+            }
+        }
+
+        /* ==================== 4. 單元二：口語問答引導 ==================== */
+        function updateQuizUI() {
+            const qEl = document.getElementById('quiz-question');
+            const subEl = document.getElementById('quiz-sub');
+            const progEl = document.getElementById('quiz-progress');
+            const btnPrev = document.getElementById('btn-prev-q');
+            const btnNext = document.getElementById('btn-next-q');
+            const btnRestart = document.getElementById('btn-restart-q');
+
+            if (state.quizIndex < quizQuestions.length) {
+                progEl.textContent = `Question ${state.quizIndex + 1} / ${quizQuestions.length}`;
+                qEl.innerHTML = quizQuestions[state.quizIndex];
+                qEl.className = 'text-2xl sm:text-4xl font-bold text-gray-800 leading-snug';
+                subEl.textContent = '請同學踴躍舉手回答問題喔！';
+                btnPrev.classList.toggle('hidden', state.quizIndex === 0);
+                btnNext.classList.remove('hidden');
+                btnNext.innerHTML = state.quizIndex === quizQuestions.length - 1
+                    ? '完成挑戰 <i class="fa-solid fa-check ml-1"></i>'
+                    : '下一題 <i class="fa-solid fa-chevron-right ml-1"></i>';
+                btnRestart.classList.add('hidden');
+            } else {
+                // 完成三題後的鼓勵訊息
+                progEl.textContent = 'Completed! 🎉';
+                qEl.textContent = 'Great job! Happy Dragon Boat Festival!';
+                qEl.className = 'text-3xl sm:text-5xl font-bold text-emerald-700 leading-snug';
+                subEl.textContent = '大家表現得太棒了！端午節快樂！';
+                btnPrev.classList.add('hidden');
+                btnNext.classList.add('hidden');
+                btnRestart.classList.remove('hidden');
+                btnRestart.classList.add('flex');
+            }
+        }
+
+        function changeQuestion(delta) {
+            state.quizIndex = Math.max(0, Math.min(quizQuestions.length, state.quizIndex + delta));
+            updateQuizUI();
+        }
+
+        function resetQuiz() {
+            state.quizIndex = 0;
+            updateQuizUI();
+        }
+
+        /* ==================== 5. 單元三：歌詞替換與 YouTube IFrame API ==================== */
+        let ytPlayer = null;
+        let isPlayerReady = false;
+        let stopMonitorTimer = null;
+
+        // 動態載入 YouTube IFrame Player API
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        const firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        // YouTube API 就緒回呼
+        function onYouTubeIframeAPIReady() {
+            ytPlayer = new YT.Player('yt-song-player', {
+                videoId: 'r2bfd2qUers',
+                playerVars: {
+                    rel: 0,
+                    modestbranding: 1,
+                    controls: 1,
+                    playsinline: 1
+                },
+                events: {
+                    onReady: onPlayerReady,
+                    onStateChange: onPlayerStateChange
+                }
+            });
+        }
+
+        function onPlayerReady() {
+            isPlayerReady = true;
+            setStatus('音樂播放器已就緒');
+        }
+
+        function onPlayerStateChange(event) {
+            if (event.data === YT.PlayerState.PLAYING) {
+                startStopMonitor();
+            } else {
+                clearStopMonitor();
+            }
+        }
+
+        // 監控原始歌詞播放時間，至 0:23 時自動停止
+        function startStopMonitor() {
+            clearStopMonitor();
+            stopMonitorTimer = setInterval(() => {
+                if (isPlayerReady && ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
+                    const currentTime = ytPlayer.getCurrentTime();
+                    if (!state.isAlternateLyrics && currentTime >= 23) {
+                        ytPlayer.pauseVideo();
+                        ytPlayer.seekTo(23, true);
+                        clearStopMonitor();
+                        setStatus('原始歌詞片段播放完畢 (0:23)');
+                    }
+                }
+            }, 200);
+        }
+
+        function clearStopMonitor() {
+            if (stopMonitorTimer) {
+                clearInterval(stopMonitorTimer);
+                stopMonitorTimer = null;
+            }
+        }
+
+        function setStatus(msg) {
+            const el = document.getElementById('player-status');
+            if (el) el.textContent = msg;
+        }
+
+        // 切換兩句歌詞並同步更新播放器起始位置
+        function toggleLyrics() {
+            state.isAlternateLyrics = !state.isAlternateLyrics;
+
+            const box = document.getElementById('replaceable-lyrics-box');
+            const line3 = document.getElementById('lyric-line-3');
+            const line4 = document.getElementById('lyric-line-4');
+            const modeLabel = document.getElementById('current-lyric-mode');
+            const toggleBtnText = document.getElementById('toggle-btn-text');
+
+            // 觸發動畫重置
+            box.classList.remove('lyric-changed');
+            void box.offsetWidth; // reflow
+            box.classList.add('lyric-changed');
+
+            if (state.isAlternateLyrics) {
+                // 狀態 B：替換歌詞 (0:23 起)
+                line3.textContent = "Let's wear a sachet.";
+                line4.textContent = "Let's row a dragon boat.";
+                if (modeLabel) modeLabel.textContent = "🧧 替換歌詞 (0:23 起)";
+                toggleBtnText.innerHTML = "Let's stand some eggs.<br>Let's eat rice dumplings.";
+                box.className = 'bg-rose-100 border-2 border-rose-300 rounded-2xl py-3 px-4 my-2 space-y-1.5 transition-all lyric-changed';
+                line3.className = 'text-2xl sm:text-4xl font-bold text-rose-800';
+                line4.className = 'text-2xl sm:text-4xl font-bold text-rose-800';
+
+                if (isPlayerReady && ytPlayer) {
+                    ytPlayer.seekTo(23, true);
+                    ytPlayer.pauseVideo();
+                    setStatus('已切換至替換歌詞，點擊播放鍵從 0:23 開始');
+                }
+            } else {
+                // 狀態 C / A：恢復原始歌詞 (0:00 - 0:23)
+                line3.textContent = "Let's stand some eggs.";
+                line4.textContent = "Let's eat rice dumplings.";
+                if (modeLabel) modeLabel.textContent = "🥚 原始歌詞 (0:00 - 0:23)";
+                toggleBtnText.innerHTML = "Let's wear a sachet.<br>Let's row a dragon boat.";
+                box.className = 'bg-amber-100 border-2 border-amber-300 rounded-2xl py-3 px-4 my-2 space-y-1.5 transition-all lyric-changed';
+                line3.className = 'text-2xl sm:text-4xl font-bold text-emerald-800';
+                line4.className = 'text-2xl sm:text-4xl font-bold text-emerald-800';
+
+                if (isPlayerReady && ytPlayer) {
+                    ytPlayer.seekTo(0, true);
+                    ytPlayer.pauseVideo();
+                    setStatus('已切換回原始歌詞，點擊播放鍵從 0:00 開始');
+                }
+            }
+        }
+
+        function playSong() {
+            if (!isPlayerReady || !ytPlayer) {
+                setStatus('播放器載入中，請稍候再試…');
+                return;
+            }
+            const startTime = state.isAlternateLyrics ? 23 : 0;
+            // 若目前不在該段落範圍，先跳轉至起始點再播放
+            const current = ytPlayer.getCurrentTime();
+            if (!state.isAlternateLyrics && (current >= 22.8 || current < 0)) {
+                ytPlayer.seekTo(0, true);
+            } else if (state.isAlternateLyrics && current < 22.5) {
+                ytPlayer.seekTo(23, true);
+            }
+            ytPlayer.playVideo();
+            setStatus(state.isAlternateLyrics ? '正在播放替換歌詞段落…' : '正在播放原始歌詞段落 (至 0:23 停止)…');
+        }
+
+        function pauseSong() {
+            if (isPlayerReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+                ytPlayer.pauseVideo();
+                clearStopMonitor();
+                setStatus('已暫停');
+            }
+        }
+
+        function replaySong() {
+            if (!isPlayerReady || !ytPlayer) {
+                setStatus('播放器載入中，請稍候再試…');
+                return;
+            }
+            const startTime = state.isAlternateLyrics ? 23 : 0;
+            ytPlayer.seekTo(startTime, true);
+            ytPlayer.playVideo();
+            setStatus(state.isAlternateLyrics ? '從 0:23 重新播放' : '從 0:00 重新播放');
+        }
+
+        /* ==================== 6. 重新開始對話框 ==================== */
+        function confirmRestart() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function doRestart() {
+            closeModal();
+            pauseSong();
+            state.visitedUnits = { unit1: false, unit2: false, unit3: false };
+            state.revealedVocab.clear();
+            state.quizIndex = 0;
+            if (state.isAlternateLyrics) {
+                toggleLyrics(); // 恢復預設歌詞
+            }
+            renderVocabCards();
+            updateQuizUI();
+            navigateTo('home');
+        }
+
+        /* ==================== 初始化 ==================== */
+        window.onload = () => {
+            renderVocabCards();
+            updateQuizUI();
+            updateProgressUI();
+        };
+    </script>
+
+<div id="tag-inspector-tooltip" style="display: none; left: 1595px; top: 929px;">footer</div></body></html>
